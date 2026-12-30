@@ -1,0 +1,22 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the app
+        run: bash install.sh
+      - name: App starts and stays up
+        run: |
+          sleep 8
+          cat "$HOME/Library/Logs/Roto Bridge.log"
+          pgrep -f "Roto Bridge/.venv/bin/python"
+          ! grep -q Traceback "$HOME/Library/Logs/Roto Bridge.log"
+      - name: Tests
+        run: |
+          .setup/bin/uv --version 2>/dev/null || true
+          python3 -m venv /tmp/t && /tmp/t/bin/pip -q install pytest
+          /tmp/t/bin/python -m pytest -q

@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.setup/
+config.json
+.DS_Store
